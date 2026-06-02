@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE RESETS & GLOBALS
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #0A0A0A;
+  color: #F2EDE8;
+  font-family: Outfit, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #C82128;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E0343B;
+}
+
+/* ============================================
+   TEXT SELECTION
+   ============================================ */
+
+::selection {
+  background: rgba(200, 33, 40, 0.25);
+  color: #F2EDE8;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.font-bebas {
+  font-family: Bebas Neue, Impact, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Red accent left border */
+.border-accent {
+  border-left: 3px solid #C82128;
+  padding-left: 1.25rem;
+}
+
+/* Animated underline for nav links */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #C82128;
+  transition: width 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: relative;
+}
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* Grid pattern */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Product card hover glow */
+.product-card {
+  transition: all 0.4s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  position: relative;
+}
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent, #C82128, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.product-card:hover::before {
+  opacity: 1;
+}
+
+/* Marquee for brand strip */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-block;
+  animation: marqueeAnim 30s linear infinite;
+}
+@keyframes marqueeAnim {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Clip path for diagonal section dividers */
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+}
+.clip-diagonal-reverse {
+  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+}
+
+/* Red gradient text */
+.text-gradient-red {
+  background: linear-gradient(135deg, #C82128, #E0343B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth image zoom on hover */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Form input styles */
+.form-input {
+  background: #1A1A1A;
+  border: 1px solid #2E2E2E;
+  color: #F2EDE8;
+  padding: 0.875rem 1rem;
+  width: 100%;
+  font-family: Outfit, sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  outline: none;
+  border-radius: 2px;
+}
+.form-input::placeholder {
+  color: #4A4A4A;
+}
+.form-input:focus {
+  border-color: #C82128;
+  background: #1E1E1E;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
